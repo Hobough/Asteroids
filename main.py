@@ -1,6 +1,7 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+import player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -13,13 +14,17 @@ def main():
     clock = pygame.time.Clock()
     dt = 0.0
 
+    ship = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     while True:
         log_state()
         for event in pygame.event.get():
             pass
         pygame.Surface.fill(screen, (0, 0, 0))
+        ship.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
+
         #ALWAYS keep this check at the end of this loop, otherwise the x button on the window won't work
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
