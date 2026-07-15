@@ -23,11 +23,17 @@ class Asteroid(CircleShape):
         if self.radius <= constants.ASTEROID_MIN_RADIUS:
             return
         log_event("asteroid_split")
+
         angle = random.uniform(20, 50)
-        vect_1 = self.velocity.rotate(angle)
-        vect_2 = self.velocity.rotate(-angle)
+        vel_1 = self.velocity.rotate(angle)
+        vel_2 = self.velocity.rotate(-angle)
+
         new_radius = self.radius - constants.ASTEROID_MIN_RADIUS
-        ast_1 = Asteroid(self.position.x, self.position.y, new_radius)
-        ast_2 = Asteroid(self.position.x, self.position.y, new_radius)
-        ast_1.velocity = vect_1 * 1.2
-        ast_2.velocity = vect_2 * 1.2
+
+        x,y = self.position.x, self.position.y
+
+        ast_1 = Asteroid(x, y, new_radius)
+        ast_2 = Asteroid(x, y, new_radius)
+
+        ast_1.velocity = vel_1 * 1.2
+        ast_2.velocity = vel_2 * 1.2
