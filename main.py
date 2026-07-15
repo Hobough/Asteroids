@@ -1,9 +1,11 @@
 import pygame
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 import player
 import asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
+import sys
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -19,9 +21,12 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     player.Player.containers = (updatable, drawable)
     asteroid.Asteroid.containers = (updatable, drawable, asteroids)
     AsteroidField.containers = updatable
+    Shot.constainers = (updatable, drawable, shots)
+
 
     field = AsteroidField()
 
@@ -33,6 +38,13 @@ def main():
             pass
         pygame.Surface.fill(screen, (0, 0, 0))
         updatable.update(dt)
+        for check in asteroids:
+            if ship.collides_with(check):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+            #I actually can't believe this. When I was trying to run the game loop with player.collides_with()
+            #I was calling the ENTIRE player.py module instead of the player object.
         for i in drawable:
             i.draw(screen)
         #INTERESTING THING TO NOTE: If a variable which you expect to be changing is white instead of green,
