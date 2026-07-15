@@ -25,7 +25,7 @@ def main():
     player.Player.containers = (updatable, drawable)
     asteroid.Asteroid.containers = (updatable, drawable, asteroids)
     AsteroidField.containers = updatable
-    Shot.constainers = (updatable, drawable, shots)
+    Shot.containers = (updatable, drawable, shots)
 
 
     field = AsteroidField()
@@ -44,7 +44,8 @@ def main():
                 print("Game over!")
                 sys.exit()
             #I actually can't believe this. When I was trying to run the game loop with player.collides_with()
-            #I was calling the ENTIRE player.py module instead of the player object.
+            #I was calling the ENTIRE player.py module instead of the player object. It works now, since it's
+            #calling an actual instance instead of an entire file.
         for i in drawable:
             i.draw(screen)
         #INTERESTING THING TO NOTE: If a variable which you expect to be changing is white instead of green,
